@@ -55,6 +55,10 @@ img{display:block;max-width:100%}
 .nav-ig .icon{width:16px;height:16px}
 
 /* ---------- hero ---------- */
+/* GSAP試作：スクロール量に合わせて動かす値（GSAPが --cy などを書き換える） */
+.hero-copy{translate:0 var(--cy,0px);opacity:var(--co,1)}
+.hero-slash::before{translate:var(--sx,0px) 0}
+.hero-slash::after{scale:var(--ts,1);transform-origin:right bottom}
 .hero{position:relative;height:720px;background:var(--navy);color:#fff;overflow:hidden}
 .hero-photo{position:absolute;inset:0;clip-path:polygon(25% 0,54% 0,30% 100%,0 100%,0 42%)}
 .hero-photo img{width:56%;height:100%;object-fit:cover;object-position:50% 38%}
@@ -458,6 +462,22 @@ footer small{display:block;font-size:12px;margin-top:8px;text-align:right}
 </footer>
 <a class="to-top" id="toTop" href="#top" aria-label="ページの先頭へ"><span>GO<br>TOP</span></a>
 
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script>
+/* GSAP試作：一番上（ヒーロー）だけ、スクロール量に合わせて動かす。PCのみ・「動きを減らす」設定では動かさない */
+(function(){
+  if(!window.gsap||!window.ScrollTrigger)return;
+  gsap.registerPlugin(ScrollTrigger);
+  var mm=gsap.matchMedia();
+  mm.add('(min-width:901px) and (prefers-reduced-motion:no-preference)',function(){
+    var tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:0.6}});
+    tl.fromTo('#heroPhoto img',{yPercent:0,scale:1.05},{yPercent:14,scale:1.18},0)   /* 写真：ゆっくり沈みながら寄る */
+      .fromTo('.hero-slash',{'--sx':'0px','--ts':1},{'--sx':'-140px','--ts':1.35},0)  /* 金の斜線は左へ流れ、右下の紺の三角は大きくなる */
+      .fromTo('.hero-copy',{'--cy':'0px','--co':1},{'--cy':'-110px','--co':0.15},0);  /* 文字：写真より速く上へ抜けていく */
+  });
+})();
+</script>
 <script>
 (function(){
   var nav=document.getElementById('nav'),toTop=document.getElementById('toTop');
@@ -468,7 +488,7 @@ footer small{display:block;font-size:12px;margin-top:8px;text-align:right}
     nav.classList.toggle('scrolled',y>20);
     toTop.classList.toggle('show',y>600);
     if(!reduce&&wide){
-      if(y<900)heroImg.style.transform='translateY('+(y*0.18)+'px) scale(1.05)';
+      if(y<900&&!window.gsap)heroImg.style.transform='translateY('+(y*0.18)+'px) scale(1.05)';
       var r=act.getBoundingClientRect();
       if(r.bottom>0&&r.top<innerHeight)duo.style.transform='translateY('+(-r.top*0.15)+'px)';
     }
