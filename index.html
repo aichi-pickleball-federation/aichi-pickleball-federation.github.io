@@ -208,7 +208,7 @@ footer small{display:block;font-size:12px;margin-top:8px;text-align:right}
   .org-row.mid .side::after{transform-origin:right;transition:transform .45s var(--ease) .6s}
   .org-row.top .side::before{transform-origin:left;transition:transform .45s var(--ease) .3s}
   .js .org .person,.js .org .group{opacity:0;transform:translateY(16px);transition:opacity .5s var(--ease),transform .5s var(--ease);transition-delay:var(--d,0ms)}
-  .js .org.in .person,.js .org.in .group{opacity:1;transform:none}
+  .js .org.in .person,.js .org.in .group,.js .org .in,.js .org .in .person{opacity:1;transform:none}
 
   .js .contact-tri{transform:translateX(100%);transition:transform 1.1s var(--ease)}
   .js .contact-tri2{transform:translateX(-100%);transition:transform 1.1s var(--ease) .15s}
@@ -289,6 +289,7 @@ footer small{display:block;font-size:12px;margin-top:8px;text-align:right}
   .dm.head .lbl span{font-size:11px}
   .officers{padding:110px 0 110px;clip-path:polygon(0 40px,100% 0,100% 100%,0 calc(100% - 40px));margin-top:-40px}
   .org{display:flex;flex-direction:column;gap:14px}
+  .js .org .person,.js .org .group{transition-delay:0ms}
   .org-upper,.org-row{display:contents}
   .directors{display:flex;flex-direction:column;gap:14px;margin:0;order:3}
   .org-row.top .center{order:1}
@@ -497,7 +498,10 @@ footer small{display:block;font-size:12px;margin-top:8px;text-align:right}
   window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll);}},{passive:true});
   onScroll();
   if(reduce||!('IntersectionObserver' in window))return;
-  var targets=[].slice.call(document.querySelectorAll('.rv')).concat(['about','activities','diamonds','org','contact'].map(function(i){return document.getElementById(i)}));
+  var sp=window.matchMedia('(max-width:900px)').matches;
+  var targets=[].slice.call(document.querySelectorAll('.rv')).concat(['about','activities','diamonds',sp?null:'org','contact'].filter(Boolean).map(function(i){return document.getElementById(i)}));
+  /* スマホでは役員カードが縦1列に並ぶので、1枚ずつ画面に入ったときに表示する */
+  if(sp)targets=targets.concat([].slice.call(document.querySelectorAll('#org .org-row > *, #org .directors > .person')));
   var vh=innerHeight,pending=targets.filter(function(el){return el.getBoundingClientRect().top>vh*0.88;});
   document.documentElement.classList.add('js');
   targets.forEach(function(el){if(pending.indexOf(el)<0)el.classList.add('in');});
