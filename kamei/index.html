@@ -92,6 +92,8 @@ img{display:block;max-width:100%}
 .cc dt,.cc dd{padding:11px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.7}
 .cc dt{font-weight:700;color:var(--navy)}
 .cc dd{color:var(--body)}
+.cc dd small{display:block;font-size:13px;color:#7A8496}
+.cc dl.branch{grid-template-columns:92px 1fr}
 .cc .link{display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding-top:18px;font-size:14px;font-weight:700;color:var(--navy);word-break:break-all}
 .cc .link:hover{color:var(--gold)}
 .empty{background:#fff;box-shadow:0 20px 50px rgba(13,20,51,.12);border-left:4px solid var(--gold);padding:40px 44px;font-size:15px;line-height:1.9;color:var(--body)}
@@ -221,10 +223,16 @@ footer small{display:block;font-size:12px;margin-top:8px;text-align:right}
         </li>
       </ul>
       -->
-      <div class="empty rv">
-        <strong>加盟サークルは、順次ご紹介します。</strong>
-        役員会で加盟が承認されたサークルから、このページに載せていきます。
-      </div>
+      <ul class="circles">
+        <li class="cc rv">
+          <h3>もあピックルボール</h3>
+          <dl class="branch">
+            <dt>犬山本部</dt><dd>犬山市など<small>水・日</small></dd>
+            <dt>名古屋支部</dt><dd>名古屋市緑区・豊明市など<small>不定期（平日昼）</small></dd>
+            <dt>岐阜支部</dt><dd>岐阜市など<small>平日夜・土日</small></dd>
+          </dl>
+        </li>
+      </ul>
       <p class="note">※掲載しているのは、ご本人たちから掲載の了承をいただいたサークルです。</p>
     </div>
   </section>
