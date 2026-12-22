@@ -81,7 +81,7 @@ img{display:block;max-width:100%}
 
 /* ---------- about ---------- */
 .about{position:relative;padding:0 0 120px;overflow:hidden}
-.about-tri{position:absolute;left:0;top:0;width:min(58vw,840px);aspect-ratio:1;background:var(--night);clip-path:polygon(0 0,100% 0,0 100%)}
+.about-tri{position:absolute;left:0;top:0;width:calc(700px + max(0px,(100vw - 1280px)/2));aspect-ratio:1;background:var(--night);clip-path:polygon(0 0,100% 0,0 100%)}
 .about-mist{position:absolute;right:0;top:0;width:34vw;height:100%;background:var(--mist);clip-path:polygon(100% 0,100% 100%,0 100%)}
 .about .wrap{display:grid;grid-template-columns:420px 1fr;gap:40px;padding-top:96px}
 .about-head{color:#fff}
