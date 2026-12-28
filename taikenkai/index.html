@@ -2,6 +2,14 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<!-- Google tag：手元の確認（localhost）は数えない -->
+<script>if(location.hostname==='localhost')window['ga-disable-G-7GMTNSGDZ7']=true;</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MBGTF9MT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -101,6 +109,10 @@ footer .wrap{display:flex;align-items:center;justify-content:space-between;paddi
 footer .footer-logo{height:160px;width:auto;margin:-24px 0 -24px -36px}
 footer nav{display:flex;gap:28px;font-size:13px}
 footer small{display:block;font-size:12px;margin-top:8px;text-align:right}
+footer nav{justify-content:flex-end}
+footer .ga-note{font-size:11px;line-height:1.7;color:#8A94B3}
+footer .ga-note a{text-decoration:underline;text-underline-offset:3px}
+footer .ga-note a:hover{color:var(--gold-light)}
 
 /* ---------- motion ---------- */
 @media (prefers-reduced-motion:no-preference){
@@ -245,6 +257,7 @@ footer small{display:block;font-size:12px;margin-top:8px;text-align:right}
     <div>
       <nav aria-label="フッターメニュー"><a href="../#about">連盟について</a><a href="../#activities">活動内容</a><a href="../#officers">役員</a><a href="../#contact">お問い合わせ</a></nav>
       <small>© 愛知県ピックルボール連盟</small>
+      <small class="ga-note">当サイトは、利用状況を知るためにGoogleアナリティクス（Cookieを使用）を利用しています。<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">データの扱いについて</a></small>
     </div>
   </div>
 </footer>
