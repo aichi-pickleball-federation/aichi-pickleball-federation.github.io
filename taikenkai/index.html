@@ -134,7 +134,6 @@ footer .ga-note a:hover{color:var(--gold-light)}
   .wrap{padding:0 20px}
   .nav .bar{height:64px;padding:0 16px}
   .nav-logo img{height:46px}
-  .nav-links a:not(.nav-ig){display:none}
   .nav-ig span{display:none}
   .phero{height:auto;margin-top:64px;padding:0 0 48px}
   .phero-photo{position:relative;width:100%;height:200px;clip-path:polygon(0 0,100% 0,100% 70%,0 100%)}
@@ -166,6 +165,31 @@ footer .ga-note a:hover{color:var(--gold-light)}
   footer small{text-align:center}
 }
 .nb{display:inline-block}
+/* スマホ用メニュー */
+.nav-list{display:contents}
+.nav-btn{display:none}
+.nav-links a{white-space:nowrap}
+@media (min-width:901px) and (max-width:1100px){.nav .bar{padding:0 28px}.nav-links{gap:20px}}
+@media (max-width:900px){
+  .nav.open{background:var(--navy)}
+  .nav-links{gap:10px}
+  .nav-ig{width:46px;height:46px;padding:0;justify-content:center}
+  .nav-btn{display:grid;place-items:center;order:2;width:46px;height:46px;background:none;border:1px solid var(--gold);color:var(--gold-light);cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .nav-btn:focus-visible{outline:3px solid var(--gold-light);outline-offset:3px}
+  .nav-btn i{grid-area:1/1;width:20px;height:2px;background:currentColor;transition:transform .25s var(--ease),opacity .2s}
+  .nav-btn i:nth-child(1){transform:translateY(-6px)}
+  .nav-btn i:nth-child(3){transform:translateY(6px)}
+  .nav.open .nav-btn i:nth-child(1){transform:rotate(45deg)}
+  .nav.open .nav-btn i:nth-child(2){opacity:0}
+  .nav.open .nav-btn i:nth-child(3){transform:rotate(-45deg)}
+  .nav-list{display:block;position:absolute;top:100%;left:0;right:0;max-height:calc(100vh - 64px);overflow-y:auto;background:var(--navy);border-top:1px solid rgba(255,255,255,.16);box-shadow:0 18px 28px rgba(13,20,51,.35);padding:4px 20px 16px;visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .2s,transform .25s var(--ease),visibility 0s .25s}
+  .nav.open .nav-list{visibility:visible;opacity:1;transform:none;transition:opacity .2s,transform .25s var(--ease)}
+  .nav-links .nav-list a{display:block;padding:15px 4px;font-size:16px;border-bottom:1px solid rgba(255,255,255,.14)}
+  .nav-links .nav-list a:last-child{border-bottom:0}
+  .nav-links .nav-list a::after{display:none}
+  .nav-links .nav-list a[aria-current]{color:var(--gold-light)}
+}
+@media (prefers-reduced-motion:reduce){.nav-list,.nav-btn i{transition:none!important}}
 </style>
 </head>
 <body>
@@ -179,10 +203,14 @@ footer .ga-note a:hover{color:var(--gold-light)}
   <div class="bar">
     <a class="nav-logo" href="../"><img src="../images/logo_navy.png" alt="Aichi Pickleball Federation 愛知県ピックルボール連盟"></a>
     <nav class="nav-links" aria-label="メインメニュー">
-      <a href="../#about">連盟について</a>
-      <a href="../#activities" aria-current="page">活動内容</a>
-      <a href="../#officers">役員</a>
-      <a href="../#contact">お問い合わせ</a>
+      <button class="nav-btn" id="navBtn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="navList"><i></i><i></i><i></i></button>
+      <div class="nav-list" id="navList">
+        <a href="../#about">連盟について</a>
+        <a href="../#activities" aria-current="page">活動内容</a>
+        <a href="../kamei/">加盟サークル</a>
+        <a href="../#officers">役員</a>
+        <a href="../#contact">お問い合わせ</a>
+      </div>
       <a class="nav-ig" href="https://www.instagram.com/aichi.pickleball.federation/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-ig"/></svg><span>Instagram</span></a>
     </nav>
   </div>
@@ -270,6 +298,23 @@ footer .ga-note a:hover{color:var(--gold-light)}
   document.documentElement.classList.add('js');
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0,rootMargin:'0px 0px -10% 0px'});
   els.forEach(function(el){if(el.getBoundingClientRect().top<vh*0.9)el.classList.add('in');else io.observe(el);});
+})();
+</script>
+<script>
+/* スマホ用メニューの開け閉め */
+(function(){
+  var nav=document.getElementById('nav'),btn=document.getElementById('navBtn');
+  if(!nav||!btn)return;
+  function set(open){
+    nav.classList.toggle('open',open);
+    btn.setAttribute('aria-expanded',open);
+    btn.setAttribute('aria-label',open?'メニューを閉じる':'メニューを開く');
+  }
+  btn.addEventListener('click',function(){set(!nav.classList.contains('open'))});
+  document.getElementById('navList').addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+  document.addEventListener('click',function(e){if(!nav.contains(e.target))set(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){set(false);btn.focus()}});
+  window.matchMedia('(min-width:901px)').addEventListener('change',function(){set(false)});
 })();
 </script>
 </body>
