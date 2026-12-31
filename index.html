@@ -247,7 +247,7 @@ footer .ga-note a:hover{color:var(--gold-light)}
 .news-list li{display:flex;align-items:baseline;gap:20px;padding:14px 0;border-bottom:1px solid var(--line)}
 .news-list li:last-child{border-bottom:0}
 .news-list time{font-family:var(--cond);font-size:17px;letter-spacing:1px;color:var(--navy);flex:none;width:96px}
-.news-list .tag{flex:none;font-size:11px;font-weight:700;letter-spacing:1px;color:var(--navy);border:1px solid var(--navy);padding:2px 10px}
+.news-list .tag{flex:none;min-width:72px;text-align:center;font-size:11px;font-weight:700;letter-spacing:1px;color:var(--navy);border:1px solid var(--navy);padding:2px 10px}
 .news-list p{font-size:15px;font-weight:500;color:var(--ink);line-height:1.6}
 
 @media (min-width:901px){
@@ -259,6 +259,9 @@ footer .ga-note a:hover{color:var(--gold-light)}
   .news-list{padding:0;border-left:1px solid var(--gold);padding-left:40px}
   .news-list li{padding:16px 0}
 }
+
+.news-link{border-bottom:1px solid var(--gold);transition:color .25s}
+.news-link:hover{color:var(--gold)}
 
 /* ---------- phone ---------- */
 @media (max-width:900px){
@@ -410,6 +413,8 @@ footer .ga-note a:hover{color:var(--gold-light)}
       <div class="news-box rv">
         <div class="news-head"><div class="en">NEWS</div><div class="jp">お知らせ</div></div>
         <ul class="news-list">
+          <li><time datetime="2027-01-01">2027.01.01</time><span class="tag">お知らせ</span><p>愛知県ピックルボール連盟は、<span class="nb">2027年1月1日に発足しました。</span></p></li>
+          <li><time datetime="2027-01-01">2027.01.01</time><span class="tag">体験会</span><p><a class="news-link" href="taikenkai/">2月13日（土）、NAGOYA PICKLES の体験会をみなよし交流センターで開きます。</a></p></li>
           <li><time datetime="2026-12-09">2026.12.09</time><span class="tag">お知らせ</span><p>愛知県ピックルボール連盟のウェブサイトを<span class="nb">公開しました。</span></p></li>
           <li><time datetime="2026-12-09">2026.12.09</time><span class="tag">お知らせ</span><p>愛知県ピックルボール連盟は、<span class="nb">2027年1月1日に発足します。</span></p></li>
         </ul>
@@ -423,7 +428,7 @@ footer .ga-note a:hover{color:var(--gold-light)}
     <div class="wrap">
       <div class="about-head">
         <div class="rv" style="--i:1"><div class="eyebrow">ABOUT</div><h2 class="eyebrow-jp">連盟について</h2></div>
-        <p class="rv" style="--i:2">2027年1月1日に発足する、愛知県のピックルボールの団体です。サークルの垣根をこえて力を合わせ、県内のピックルボールをもっと盛り上げていきます。</p>
+        <p class="rv" style="--i:2">2027年1月1日に発足した、愛知県のピックルボールの団体です。サークルの垣根をこえて力を合わせ、県内のピックルボールをもっと盛り上げていきます。</p>
       </div>
       <ol class="points">
         <li class="rv from-right" style="--i:0"><span class="num">01</span><div><h3>サークルが加盟する団体</h3><p>愛知県内で活動するサークルが<span class="nb">所属します。</span></p><a class="join-link" href="https://docs.google.com/forms/d/e/1FAIpQLSd8o3PHC42h5eF9QRWoe14nO83BF1q3iqM8SzP6OlzkH_X7eg/viewform" target="_blank" rel="noopener">加盟を申し込む →</a><a class="join-link" href="kamei/">加盟サークル一覧 →</a><span class="rule"></span></div></li>
