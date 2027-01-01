@@ -21,15 +21,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Montserrat:wght@500;600&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/page.css">
-<style>
-.no-ev{word-break:keep-all;overflow-wrap:anywhere;background:#fff;box-shadow:0 20px 50px rgba(13,20,51,.12);border-left:4px solid var(--gold);padding:44px 36px;font-size:17px;font-weight:700;line-height:1.8;color:var(--navy)}
-/* ---------- phone ---------- */
-@media (max-width:900px){
-  .phero h1{font-size:28px}
-  .no-ev{padding:28px 20px;font-size:15px}
-  .ev .btn{min-width:0;width:100%;gap:12px;padding:15px 18px;font-size:14px}
-}
-</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -72,7 +63,7 @@
     <div class="wrap">
       <div class="sec-head rv">
         <div class="eyebrow">SCHEDULE</div>
-        <div class="eyebrow-jp">開催予定</div>
+        <h2 class="eyebrow-jp">開催予定</h2>
       </div>
       <p class="no-ev">今現在、予定されている<wbr>イベントはありません。</p>
     </div>
@@ -106,31 +97,7 @@
   </div>
 </footer>
 
-<script>
-(function(){
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
-  var els=[].slice.call(document.querySelectorAll('.rv')),vh=innerHeight;
-  document.documentElement.classList.add('js');
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0,rootMargin:'0px 0px -10% 0px'});
-  els.forEach(function(el){if(el.getBoundingClientRect().top<vh*0.9)el.classList.add('in');else io.observe(el);});
-})();
-</script>
-<script>
-/* スマホ用メニューの開け閉め */
-(function(){
-  var nav=document.getElementById('nav'),btn=document.getElementById('navBtn');
-  if(!nav||!btn)return;
-  function set(open){
-    nav.classList.toggle('open',open);
-    btn.setAttribute('aria-expanded',open);
-    btn.setAttribute('aria-label',open?'メニューを閉じる':'メニューを開く');
-  }
-  btn.addEventListener('click',function(){set(!nav.classList.contains('open'))});
-  document.getElementById('navList').addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
-  document.addEventListener('click',function(e){if(!nav.contains(e.target))set(false)});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){set(false);btn.focus()}});
-  window.matchMedia('(min-width:901px)').addEventListener('change',function(){set(false)});
-})();
-</script>
+<script src="../assets/site.js"></script>
+<script src="../assets/page.js"></script>
 </body>
 </html>

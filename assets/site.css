@@ -1,9 +1,15 @@
+/* 全ページ共通の部品。色・影・動きは、ここの :root だけを直す。使い方は design/ のルールを参照 */
 :root{
   --navy:#1B2A6B; --navy-deep:#121D4D; --night:#0D1433;
   --gold:#C9A045; --gold-light:#E8C766; --mist:#EBEFF6;
   --ink:#1A2233; --body:#4A5565; --line:#DCE1EB;
   --jp:"Noto Sans JP",sans-serif; --cond:"Oswald",sans-serif; --en:"Montserrat",sans-serif;
   --ease:cubic-bezier(.22,.61,.36,1);
+  --gold-ink:#806018;        /* 明るい地に置く金の文字。--gold は白地では薄くて読めないので、線・面・紺地の文字だけに使う */
+  --sub:#5F6A7D;             /* 明るい地の補足の文字 */
+  --on-navy:#D5DBEA; --on-navy-sub:#AEB6CF;   /* 紺地の本文・補足 */
+  --shadow-card:0 20px 50px rgba(13,20,51,.12); --shadow-raise:0 30px 60px rgba(13,20,51,.22);
+  --tap:44px;                /* 押せる所の最低の高さ */
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -15,10 +21,27 @@ img{display:block;max-width:100%}
 .eyebrow{font-family:var(--cond);font-weight:600;font-size:56px;line-height:1;letter-spacing:2px;color:var(--gold)}
 .eyebrow-jp{font-size:16px;font-weight:700;letter-spacing:2px;margin-top:10px}
 .btn{display:inline-flex;align-items:center;justify-content:space-between;gap:24px;min-width:240px;padding:17px 24px;font-weight:700;font-size:15px;letter-spacing:1px;transition:background .25s,color .25s,transform .25s var(--ease)}
-.btn:hover{transform:translateX(4px)}
-.btn:focus-visible,.nav a:focus-visible{outline:3px solid var(--gold-light);outline-offset:3px}
+@media (hover:hover){
+  .btn:hover{transform:translateX(4px)}
+}
+/* キーボードで選んだときの枠。金と紺の2重なので、白・紺・金のどの地でも見える */
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold-light);outline-offset:3px;box-shadow:0 0 0 3px var(--navy)}
 .btn-navy{background:var(--navy);color:#fff}
 .btn-navy:hover{background:var(--night)}
+.btn-gold{background:var(--gold);color:var(--night)}
+.btn-gold:hover{background:var(--gold-light)}
+.btn-line{border:1px solid rgba(255,255,255,.5);color:#fff}
+.btn-line:hover{background:#fff;color:var(--navy)}
+.btn-join{background:#fff;color:var(--navy)}
+.btn-join:hover{background:var(--night);color:#fff}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+/* 文字のリンク（次のページへ） */
+.more{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:14px;font-weight:700;color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:2px;transition:color .25s,gap .25s var(--ease)}
+.more .icon{width:16px;height:16px}
+.more:hover{color:var(--gold-ink);gap:10px}
+/* 見た目の大きさは変えずに、押せる範囲だけ上下に広げる */
+.more,.back,.crumb a,footer nav a{position:relative}
+.more::before,.back::before,.crumb a::before,footer nav a::before{content:"";position:absolute;left:-6px;right:-6px;top:50%;height:var(--tap);transform:translateY(-50%)}
 .nav-links{display:flex;align-items:center;gap:36px;color:#fff;font-size:14px;font-weight:500;letter-spacing:1px}
 .nav-links a:not(.nav-ig){position:relative;padding:6px 0}
 .nav-links a:not(.nav-ig)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
@@ -27,13 +50,13 @@ img{display:block;max-width:100%}
 .nav-ig .icon{width:16px;height:16px}
 .contact-box .btns{display:flex;flex-direction:column;gap:12px}
 .contact-box .btn{font-family:var(--en);font-weight:600;font-size:14px;letter-spacing:0;justify-content:flex-start;gap:12px}
-footer{background:var(--night);color:#AEB6CF}
+footer{background:var(--night);color:var(--on-navy-sub)}
 footer .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:44px;padding-bottom:44px}
 footer .footer-logo{height:160px;width:auto;margin:-24px 0 -24px -36px}
 footer nav{display:flex;gap:28px;font-size:13px}
 footer small{display:block;font-size:12px;margin-top:8px;text-align:right}
 footer nav{justify-content:flex-end}
-footer .ga-note{font-size:11px;line-height:1.7;color:#8A94B3}
+footer .ga-note{font-size:12px;line-height:1.7;color:#8A94B3}
 footer .ga-note a{text-decoration:underline;text-underline-offset:3px}
 footer .ga-note a:hover{color:var(--gold-light)}
 /* ---------- motion ---------- */
@@ -48,16 +71,20 @@ footer .ga-note a:hover{color:var(--gold-light)}
 @media (max-width:900px){
   .wrap{padding:0 20px}
   .nav-ig span{display:none}
+  .contact-box .btn{font-size:12px;padding:16px 10px;gap:8px;letter-spacing:-.3px;min-width:0;overflow-wrap:anywhere}
   footer .footer-logo{height:140px;margin:-16px 0}
-  footer nav{flex-wrap:wrap;justify-content:center;gap:16px}
+  footer nav{flex-wrap:wrap;justify-content:center;gap:0 20px}
+  footer nav a{display:inline-flex;align-items:center;min-height:var(--tap)}
   footer small{text-align:center}
 }
 .nb{display:inline-block}
+/* 画面には出さず、読み上げだけに使う文字 */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* スマホ用メニュー */
 .nav-list{display:contents}
 .nav-btn{display:none}
 @media (max-width:429px){
-  footer nav{max-width:250px;margin:0 auto;gap:10px 16px}
+  footer nav{max-width:260px;margin:0 auto}
 }
 .nav-links a{white-space:nowrap}
 @media (min-width:901px) and (max-width:1100px){
@@ -82,6 +109,8 @@ footer .ga-note a:hover{color:var(--gold-light)}
   .nav-links .nav-list a::after{display:none}
   .nav-links .nav-list a[aria-current]{color:var(--gold-light)}
 }
+/* 「動きを減らす」設定：動きをすべて止める */
 @media (prefers-reduced-motion:reduce){
-  .nav-list,.nav-btn i{transition:none!important}
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
 }

@@ -22,13 +22,6 @@
 <link rel="stylesheet" href="assets/site.css">
 <style>
 section{scroll-margin-top:72px}
-.btn-gold{background:var(--gold);color:var(--night)}
-.btn-gold:hover{background:var(--gold-light)}
-.btn-line{border:1px solid rgba(255,255,255,.5);color:#fff}
-.btn-line:hover{background:#fff;color:var(--navy)}
-.btn-join{background:#fff;color:var(--navy)}
-.btn-join:hover{background:var(--night);color:#fff}
-.join-link{display:inline-block;margin:8px 20px 0 0;font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:4px}
 /* ---------- header ---------- */
 .nav{position:fixed;top:0;left:0;right:0;z-index:20;transition:background .35s,box-shadow .35s}
 .nav.scrolled{background:var(--navy);box-shadow:0 8px 28px rgba(13,20,51,.25)}
@@ -54,7 +47,7 @@ section{scroll-margin-top:72px}
 .badge::before{content:"";width:40px;height:2px;background:var(--gold)}
 .badge span{font-family:var(--jp);font-size:14px;font-weight:700;letter-spacing:2px}
 .hero h1{font-size:48px;font-weight:900;line-height:1.35;letter-spacing:1px;white-space:nowrap}
-.hero p{font-size:16px;line-height:1.9;color:#D5DBEA}
+.hero p{font-size:16px;line-height:1.9;color:var(--on-navy)}
 .hero .ctas{display:flex;flex-direction:column;gap:12px;align-items:flex-start;margin-top:6px}
 .scroll-cue{position:absolute;left:48px;bottom:36px;z-index:2;font-family:var(--cond);font-size:13px;letter-spacing:4px;color:#fff;writing-mode:vertical-rl;display:flex;align-items:center;gap:12px}
 .scroll-cue::after{content:"";width:1px;height:64px;background:linear-gradient(var(--gold),transparent)}
@@ -65,12 +58,13 @@ section{scroll-margin-top:72px}
 .about .wrap{display:grid;grid-template-columns:420px 1fr;gap:40px;padding-top:96px}
 .about-head{color:#fff}
 .about-head .eyebrow-jp{color:#fff}
-.about-head p{margin-top:28px;font-size:15px;line-height:1.95;color:#C4CBE0;max-width:270px}
+.about-head p{margin-top:28px;font-size:15px;line-height:1.95;color:var(--on-navy);max-width:270px}
 .points{list-style:none;padding-top:24px}
 .points li{display:flex;gap:22px;align-items:flex-start;margin-bottom:44px;margin-left:calc((2 - var(--i)) * 64px)}
 .points .num{font-family:var(--cond);font-size:52px;line-height:.9;color:var(--navy);font-weight:500}
 .points h3{font-size:21px;font-weight:700;color:var(--navy)}
 .points p{font-size:15px;line-height:1.8;color:var(--body);margin-top:8px;max-width:440px}
+.points .more{margin-right:20px}
 .points li .rule{display:block;height:2px;width:56px;background:var(--gold);margin-top:14px}
 /* ---------- activities ---------- */
 .activities{position:relative;padding:96px 0 140px;background:#fff;overflow:hidden}
@@ -96,9 +90,6 @@ section{scroll-margin-top:72px}
 .act-list li{padding-left:22px;border-left:3px solid var(--gold)}
 .act-list h3{font-size:20px;font-weight:700;color:var(--navy)}
 .act-list p{font-size:15px;line-height:1.8;color:var(--body);margin-top:6px}
-.act-list .more{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:14px;font-weight:700;color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:2px;transition:color .25s,gap .25s var(--ease)}
-.act-list .more .icon{width:16px;height:16px}
-.act-list .more:hover{color:var(--gold);gap:10px}
 .dm-link{cursor:pointer}
 .dm-link .ph img{transition:transform .5s var(--ease)}
 .dm-link:hover .ph img{transform:scale(calc(var(--s,1)*1.08))}
@@ -106,21 +97,22 @@ section{scroll-margin-top:72px}
 .officers{position:relative;padding:150px 0 140px;background:var(--mist);clip-path:polygon(0 80px,100% 0,100% 100%,0 calc(100% - 80px));margin-top:-80px}
 .officers .head{margin-bottom:56px}
 .officers .eyebrow{color:var(--navy)}
-.officers .eyebrow-jp{color:var(--gold)}
+.officers .eyebrow-jp{color:var(--gold-ink)}
 .org{--gold-line:2px solid var(--gold)}
 .person{background:#fff;padding:18px 16px;text-align:center;border-bottom:3px solid var(--navy)}
-.person .role{font-size:12px;font-weight:700;letter-spacing:2px;color:var(--gold)}
+.person .role{font-size:12px;font-weight:700;letter-spacing:2px;color:var(--gold-ink)}
 .person .name{font-size:20px;font-weight:700;margin-top:4px}
 .person .org-name{font-size:12px;color:var(--body);margin-top:4px}
 .person.main{background:var(--navy);border-bottom-color:var(--gold)}
+.person.main .role{color:var(--gold-light)}
 .person.main .name{color:#fff}
-.person.main .org-name{color:#C9D0E2}
+.person.main .org-name{color:var(--on-navy)}
 .group{background:rgba(27,42,107,.06);padding:16px;border-left:3px solid var(--gold)}
 .group-label{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:10px;letter-spacing:1px}
 .group-row{display:flex;gap:10px}
 .group .person{text-align:left;padding:12px 14px;flex:1;border-bottom-width:2px}
 .group .person .name{font-size:16px;margin-top:2px}
-.group .person .org-name{font-size:11px;margin-top:2px}
+.group .person .org-name{font-size:12px;margin-top:2px}
 .org-upper{position:relative;padding-bottom:48px}
 .org-upper::before{content:"";position:absolute;left:50%;top:40px;bottom:0;border-left:var(--gold-line);transform:translateX(-1px)}
 .org .person,.org .group{position:relative;z-index:1}
@@ -139,15 +131,15 @@ section{scroll-margin-top:72px}
 .contact{position:relative;padding:120px 0 140px;background:#fff;overflow:hidden}
 .contact-tri{position:absolute;right:0;bottom:0;width:60vw;height:100%;background:var(--navy);clip-path:polygon(100% 0,100% 100%,0 100%)}
 .contact-tri2{position:absolute;left:0;bottom:0;width:30vw;height:60%;background:var(--night);clip-path:polygon(0 0,100% 100%,0 100%)}
-.contact-box{position:relative;display:grid;grid-template-columns:1fr auto;gap:56px;align-items:center;background:var(--gold);color:var(--night);padding:56px 64px;box-shadow:0 30px 60px rgba(13,20,51,.25)}
+.contact-box{position:relative;display:grid;grid-template-columns:1fr auto;gap:56px;align-items:center;background:var(--gold);color:var(--night);padding:56px 64px;box-shadow:var(--shadow-raise)}
 .contact-box .eyebrow{color:var(--night)}
 .contact-box h2{font-size:26px;font-weight:900;margin-top:14px}
 .contact-box p{font-size:15px;line-height:1.8;margin-top:12px}
-.to-top{position:fixed;right:28px;bottom:28px;z-index:15;width:64px;height:64px;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .3s}
+.to-top{position:fixed;right:28px;bottom:28px;z-index:15;width:64px;height:64px;display:grid;place-items:center;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,visibility .3s}
 .to-top::before{content:"";position:absolute;inset:0;background:var(--night);transform:rotate(45deg);transition:background .25s}
 .to-top:hover::before{background:var(--gold)}
-.to-top span{position:relative;font-family:var(--cond);font-size:11px;letter-spacing:1px;color:#fff;text-align:center;line-height:1.2}
-.to-top.show{opacity:1;pointer-events:auto}
+.to-top span{position:relative;font-family:var(--cond);font-size:12px;letter-spacing:1px;color:#fff;text-align:center;line-height:1.2}
+.to-top.show{opacity:1;visibility:visible;pointer-events:auto}
 /* ---------- motion ---------- */
 @media (prefers-reduced-motion:no-preference){
   .hero-photo{animation:wipe 1.3s var(--ease) both}
@@ -189,19 +181,19 @@ section{scroll-margin-top:72px}
 .news-list li{display:flex;align-items:baseline;gap:20px;padding:14px 0;border-bottom:1px solid var(--line)}
 .news-list li:last-child{border-bottom:0}
 .news-list time{font-family:var(--cond);font-size:17px;letter-spacing:1px;color:var(--navy);flex:none;width:96px}
-.news-list .tag{flex:none;min-width:72px;text-align:center;font-size:11px;font-weight:700;letter-spacing:1px;color:var(--navy);border:1px solid var(--navy);padding:2px 10px}
+.news-list .tag{flex:none;min-width:72px;text-align:center;font-size:12px;font-weight:700;letter-spacing:1px;color:var(--navy);border:1px solid var(--navy);padding:2px 10px}
 .news-list p{font-size:15px;font-weight:500;color:var(--ink);line-height:1.6}
 @media (min-width:901px){
   .news{margin-top:0;background:#fff;border-top:3px solid var(--gold);border-bottom:3px solid var(--gold);padding:40px 0 8px}
   .news-box{background:none;box-shadow:none;border-top:0;grid-template-columns:240px 1fr;align-items:start}
   .news-head{background:none;clip-path:none;padding:10px 0 0}
-  .news-head .en{font-size:48px}
+  .news-head .en{font-size:48px;color:var(--navy)}
   .news-head .jp{color:var(--ink)}
   .news-list{padding:0;border-left:1px solid var(--gold);padding-left:40px}
   .news-list li{padding:16px 0}
 }
 .news-link{border-bottom:1px solid var(--gold);transition:color .25s}
-.news-link:hover{color:var(--gold)}
+.news-link:hover{color:var(--gold-ink)}
 /* ---------- phone ---------- */
 @media (max-width:900px){
   .news{margin-top:-40px}
@@ -247,9 +239,9 @@ section{scroll-margin-top:72px}
   .diamond-stage{width:100%;height:360px}
   .diamonds{width:250px;height:250px;margin:-125px 0 0 -125px;gap:4px}
   .dm .lbl{font-size:14px}
-  .dm .lbl small{font-size:10px}
+  .dm .lbl small{font-size:12px;letter-spacing:1.5px}
   .dm.head .lbl b{font-size:24px}
-  .dm.head .lbl span{font-size:11px}
+  .dm.head .lbl span{font-size:12px}
   .officers{padding:110px 0 110px;clip-path:polygon(0 40px,100% 0,100% 100%,0 calc(100% - 40px));margin-top:-40px}
   .org{display:flex;flex-direction:column;gap:14px}
   .js .org .person,.js .org .group{transition-delay:0ms}
@@ -263,9 +255,8 @@ section{scroll-margin-top:72px}
   .group-row{flex-wrap:wrap}
   .group .person{flex:1 1 130px}
   .contact{padding:72px 0 96px}
-  .contact-box{grid-template-columns:1fr;gap:28px;padding:36px 24px}
+  .contact-box{grid-template-columns:minmax(0,1fr);gap:28px;padding:36px 16px}
   .contact-box h2{font-size:21px}
-  .contact-box .btn{font-size:11px;padding:16px 12px;gap:8px;letter-spacing:-.2px}
   footer .wrap{flex-direction:column;gap:8px;text-align:center}
   .to-top{right:16px;bottom:16px;width:52px;height:52px}
 }
@@ -351,7 +342,7 @@ section{scroll-margin-top:72px}
         <p class="rv" style="--i:2">2027年1月1日に発足した、愛知県のピックルボールの団体です。サークルの垣根をこえて力を合わせ、県内のピックルボールをもっと盛り上げていきます。</p>
       </div>
       <ol class="points">
-        <li class="rv from-right" style="--i:0"><span class="num">01</span><div><h3>サークルが加盟する団体</h3><p>愛知県内で活動するサークルが<span class="nb">所属します。</span></p><a class="join-link" href="https://docs.google.com/forms/d/e/1FAIpQLSd8o3PHC42h5eF9QRWoe14nO83BF1q3iqM8SzP6OlzkH_X7eg/viewform" target="_blank" rel="noopener">加盟を申し込む →</a><a class="join-link" href="kamei/">加盟サークル一覧 →</a><span class="rule"></span></div></li>
+        <li class="rv from-right" style="--i:0"><span class="num">01</span><div><h3>サークルが加盟する団体</h3><p>愛知県内で活動するサークルが<span class="nb">所属します。</span></p><a class="more" href="https://docs.google.com/forms/d/e/1FAIpQLSd8o3PHC42h5eF9QRWoe14nO83BF1q3iqM8SzP6OlzkH_X7eg/viewform" target="_blank" rel="noopener">加盟を申し込む<svg class="icon"><use href="#i-arrow"/></svg></a><a class="more" href="kamei/">加盟サークル一覧<svg class="icon"><use href="#i-arrow"/></svg></a><span class="rule"></span></div></li>
         <li class="rv from-right" style="--i:1"><span class="num">02</span><div><h3>加盟すると、つながりが<span class="nb">広がる</span></h3><p>加盟サークル向けのイベントを定期的に開き、サークル同士の交流を広げます。プレーする場所を探している人にも、加盟サークルを<span class="nb">紹介します。</span></p><span class="rule"></span></div></li>
         <li class="rv from-right" style="--i:2"><span class="num">03</span><div><h3>現在、会費は<span class="nb">いただきません</span></h3><p>今は加盟サークルから年会費をいただかず、イベントの収益で運営する<span class="nb">スタイルです。</span></p><span class="rule"></span></div></li>
       </ol>
@@ -493,22 +484,6 @@ section{scroll-margin-top:72px}
   pending.forEach(function(el){io.observe(el);});
 })();
 </script>
-<script>
-/* スマホ用メニューの開け閉め */
-(function(){
-  var nav=document.getElementById('nav'),btn=document.getElementById('navBtn');
-  if(!nav||!btn)return;
-  function set(open){
-    nav.classList.toggle('open',open);
-    btn.setAttribute('aria-expanded',open);
-    btn.setAttribute('aria-label',open?'メニューを閉じる':'メニューを開く');
-  }
-  btn.addEventListener('click',function(){set(!nav.classList.contains('open'))});
-  document.getElementById('navList').addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
-  document.addEventListener('click',function(e){if(!nav.contains(e.target))set(false)});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){set(false);btn.focus()}});
-  window.matchMedia('(min-width:901px)').addEventListener('change',function(){set(false)});
-})();
-</script>
+<script src="assets/site.js"></script>
 </body>
 </html>
