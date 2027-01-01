@@ -69,6 +69,9 @@ img{display:block;max-width:100%}
 .crumb span{margin:0 10px;color:var(--gold)}
 .phero h1{font-size:40px;font-weight:900;letter-spacing:2px;margin-top:14px}
 .phero p{font-size:15px;line-height:1.9;color:#D5DAEA;margin-top:18px;max-width:540px}
+.count{display:flex;align-items:baseline;gap:10px;margin-top:20px;font-size:15px;font-weight:700;letter-spacing:1px}
+.count b{font-family:var(--cond);font-weight:600;font-size:48px;line-height:1;letter-spacing:1px;color:var(--gold-light)}
+.count[hidden]{display:none}
 
 /* ---------- schedule ---------- */
 .schedule{position:relative;padding:110px 0 120px;overflow:hidden}
@@ -252,6 +255,7 @@ footer .ga-note a:hover{color:var(--gold-light)}
       <div class="eyebrow in-up" style="--i:1">MEMBERS</div>
       <h1 class="in-up" style="--i:2">加盟サークル一覧</h1>
       <p class="in-up" style="--i:3"><span class="nb">愛知県ピックルボール連盟に加盟している、</span><span class="nb">県内のサークルをご紹介します。</span></p>
+      <div class="count in-up" id="count" style="--i:4" hidden><b></b>サークルが加盟中</div>
     </div>
   </section>
 
@@ -470,6 +474,15 @@ footer .ga-note a:hover{color:var(--gold-light)}
   document.documentElement.classList.add('js');
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0,rootMargin:'0px 0px -10% 0px'});
   els.forEach(function(el){if(el.getBoundingClientRect().top<vh*0.9)el.classList.add('in');else io.observe(el);});
+})();
+</script>
+<script>
+/* 加盟サークル数。下の一覧の件数を数えて出すので、サークルを足しても直さなくてよい */
+(function(){
+  var box=document.getElementById('count'),n=document.querySelectorAll('#list .circles > li').length;
+  if(!box||!n)return;
+  box.querySelector('b').textContent=n;
+  box.hidden=false;
 })();
 </script>
 <script>
