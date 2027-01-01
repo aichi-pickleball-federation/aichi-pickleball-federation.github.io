@@ -1,4 +1,4 @@
-/* 全ページ共通の部品。色・影・動きは、ここの :root だけを直す。使い方は design/ のルールを参照 */
+/* 全ページ共通の部品。色・影・動きは、ここの :root だけを直す。使い方は「デザインルール_連盟HP.md」（LPフォルダ） */
 :root{
   --navy:#1B2A6B; --navy-deep:#121D4D; --night:#0D1433;
   --gold:#C9A045; --gold-light:#E8C766; --mist:#EBEFF6;
