@@ -23,7 +23,8 @@ if(items.length>6){
   let num=document.createElement('b');num.setAttribute('aria-hidden','true');
   const unit=document.createElement('span');unit.setAttribute('aria-hidden','true');unit.textContent='サークル';
   const say=document.createElement('span');say.className='vh';say.setAttribute('role','status');
-  line.append(num,unit,say);
+  const order=document.createElement('span');order.className='forder';order.textContent='表示は加盟順';
+  line.append(num,unit,order,say);
   const names=['すべて',...Object.keys(AREAS).filter(a=>items.some(li=>map.get(li).includes(a)))];
   const hit=a=>a==='すべて'?items:items.filter(li=>map.get(li).includes(a));
   const btns=names.map(a=>{

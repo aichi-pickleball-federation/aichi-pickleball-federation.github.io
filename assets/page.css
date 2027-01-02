@@ -73,6 +73,7 @@
 }
 .fbtn[aria-pressed="true"]{background:var(--navy);color:#fff}
 .fcount{display:flex;align-items:baseline;gap:8px;margin-bottom:24px;font-size:14px;font-weight:700;color:var(--navy)}
+.forder{margin-left:8px;font-size:12px;font-weight:400;color:var(--sub)}
 .fcount number-flow,.fcount b{font-family:var(--cond);font-weight:600;font-size:32px;line-height:1}
 /* ---------- 予定が無いとき ---------- */
 .no-ev{word-break:keep-all;overflow-wrap:anywhere;background:#fff;box-shadow:var(--shadow-card);border-left:4px solid var(--gold);padding:44px 36px;font-size:17px;font-weight:700;line-height:1.8;color:var(--navy)}
